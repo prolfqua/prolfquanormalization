@@ -1,0 +1,5 @@
+.Rhistory
+.Rproj.user/
+*.Rcheck/
+.RData
+.Rbuildignore.bak

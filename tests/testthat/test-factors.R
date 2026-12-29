@@ -1,0 +1,35 @@
+test_that("raw divisors target the median total or median sample median", {
+  x <- cbind(s1 = c(0, 2, 4), s2 = c(3, 6, 9), s3 = c(3, NA, 5))
+  rownames(x) <- letters[1:3]
+  tic <- c(s1 = 6 / 8, s2 = 18 / 8, s3 = 1)
+  med <- c(s1 = 2 / 4, s2 = 6 / 4, s3 = 1)
+  expect_equal(normalization_factors(x, "tic")$divisor, tic)
+  expect_equal(normalization_factors(x, "median")$divisor, med)
+  expect_equal(normalize_tic(x), sweep(x, 2, tic, "/"))
+  expect_equal(normalize_median(x), sweep(x, 2, med, "/"))
+  expect_equal(colSums(normalize_tic(x), na.rm = TRUE), c(s1 = 8, s2 = 8, s3 = 8))
+  expect_equal(normalize_median(x)[1, 1], 0)
+})
+
+test_that("PQN removes dilution even when one feature dominates the total", {
+  x <- cbind(A = c(1, 2, 3), B = c(2, 4, 6), C = c(1, 2, 15))
+  factors <- normalization_factors(x, "pqn")
+  expect_equal(factors$tic, c(A = 0.5, B = 1, C = 1.5))
+  expect_equal(factors$quotient, c(A = 1, B = 1, C = 1 / 3))
+  expect_equal(factors$divisor, c(A = 0.5, B = 1, C = 0.5))
+  expected <- cbind(A = c(2, 4, 6), B = c(2, 4, 6), C = c(2, 4, 30))
+  expect_equal(normalize_pqn(x), expected)
+  x <- rbind(x, rep(0, 3), rep(NA, 3))
+  expect_equal(normalize_pqn(x), rbind(expected, rep(0, 3), rep(NA, 3)))
+  expect_equal(normalize_pqn(x[, 1, drop = FALSE]), x[, 1, drop = FALSE])
+})
+
+test_that("undefined divisors and invalid data are rejected", {
+  expect_error(normalize_tic(cbind(1:3, 0)), "column.*2")
+  expect_error(normalize_pqn(cbind(c(0, 0, 1), 1:3, 1:3)), "column.*1")
+  expect_error(normalize_median(cbind(c(0, 0, 1), 1:3)), "column.*1")
+  expect_error(normalize_tic(cbind(1:3, NA)), "observation")
+  expect_error(normalize_median(cbind(-1, 1)), "nonnegative")
+  expect_error(normalize_pqn(cbind(1, Inf)), "finite")
+  expect_error(normalization_factors(1:5, "tic"), "matrix")
+})

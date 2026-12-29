@@ -1,0 +1,23 @@
+Package: prolfquanormalization
+Type: Package
+Title: Matrix Normalization for Label-Free Quantification
+Version: 0.1.0
+Authors@R: person("Witold", "Wolski", email = "witold.wolski@fgcz.uzh.ch",
+    role = c("aut", "cre"), comment = c(ORCID = "0000-0002-6468-120X"))
+Description: Estimate sample loading factors from raw intensities and
+    correct intensity-dependent biases in log2 abundance matrices using
+    robust regression or fast cyclic loess.
+License: MIT + file LICENSE
+Encoding: UTF-8
+URL: https://github.com/prolfqua/prolfquanormalization
+Imports:
+    MASS,
+    stats
+Suggests:
+    devtools,
+    limma,
+    roxygen2,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1
