@@ -6,6 +6,7 @@ test_that("the catalogue describes both matrix scales and preserves identities",
   x[2, 3] <- NA
   for (name in names(methods)) {
     entry <- methods[[name]]
+    expect_true(is.character(entry$label) && length(entry$label) == 1L && nzchar(entry$label))
     scale <- if (name %in% c("tic", "median", "pqn")) "raw" else "log2"
     expect_identical(entry$input_scale, scale)
     expect_identical(entry$output_scale, scale)

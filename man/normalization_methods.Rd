@@ -7,7 +7,7 @@
 normalization_methods()
 }
 \value{
-A named list of entries with a matrix function \code{fun} and
+A named list of entries with a display \code{label}, a matrix function \code{fun} and
 \code{input_scale} and \code{output_scale} strings, either \code{"raw"} or \code{"log2"}.
 }
 \description{
