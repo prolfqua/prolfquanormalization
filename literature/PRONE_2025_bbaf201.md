@@ -1,6 +1,8 @@
 # Systematic evaluation of normalization approaches in tandem mass tag and label-free protein quantification data using PRONE
 
-Source: PubMed Central PMC12058466, PMID 40336172, DOI https://doi.org/10.1093/bib/bbaf201 (Brief Bioinform 2025, open access). Retrieved 2026-11-20.
+Lis Arend, Klaudia Adamowicz, Johannes R. Schmidt, Yuliya Burankova, Olga Zolotareva, Olga Tsoy, Josch K. Pauling, Stefan Kalkhof, Jan Baumbach, Markus List and Tanja Laske. [Briefings in Bioinformatics 26(3), bbaf201 (2025)](https://doi.org/10.1093/bib/bbaf201). © The authors 2025. Published by Oxford University Press under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Text extracted from [PubMed Central PMC12058466](https://pmc.ncbi.nlm.nih.gov/articles/PMC12058466/) on 2026-11-20 and converted to Markdown. Figures, citations and formatting may differ from the original. The article retains its own licence.
 
 ## Abstract
 
